@@ -1,0 +1,32 @@
+UYAP Vatandaş Toplu Evrak İndirici — Açık Kaynak Atıfları (NOTICE)
+=================================================================
+
+Bu eklentinin UYAP Vatandaş Portal adaptörü (`src/services/uyapAdapter.ts` ve
+`src/services/uyapTreeParser.ts`), aşağıdaki açık kaynak projelerin kamuya açık
+endpoint belgeleri ve canlı portal kenar durumu tespitlerinden yararlanılarak
+TypeScript ile yeniden uygulanmıştır:
+
+1. lastref/mssoft-uyap-evrak-indirici
+   - Lisans: Apache License 2.0
+   - Kaynak: https://github.com/lastref/mssoft-uyap-evrak-indirici
+   - Yararlanılan teknik bulgular:
+     * Sayfalı evrak ağacı endpoint'i (`dosya_evrak_bilgileri_brd.ajx`, `pageTotal`)
+     * Evrak MIME türü sorgusu (`dosya_evrak_turu_brd.ajx`, `<MimeTypes>`)
+     * Orijinal belge indirme endpoint'i (`download_document_brd.uyap`)
+     * Tooltip meta alanlarının ayrıştırılması ve "Son 20 Evrak" tekilleştirme yaklaşımı
+     * `nosession` oturum kontrolü
+
+2. Yilsem/uyap-dava-indirme
+   - Lisans: MIT License
+   - Kaynak: https://github.com/Yilsem/uyap-dava-indirme
+   - Yararlanılan teknik bulgular:
+     * `window.dosya_bilgileri` bağlamı ve Ceza davalarında `yargiTuru === "0"` korunması
+     * Oturum açıklık doğrulaması (`/main/jsp/vatandas/index.jsp` yönlendirmesi)
+     * Gerçek HTML belge (ör. Vekalet Pulu Makbuzu) ile hata sayfası ayrımı
+     * "Evrak UYAP sistemine yüklenmemiş" yanıtının ayrı raporlanması
+     * Arka plan sekme zamanlayıcı kısıtına karşı Web Worker tabanlı bekleme yaklaşımı
+
+3. Tinos Font Family (Yerel PDF Dönüştürme Fontları)
+   - Kaynak: https://github.com/google/fonts/tree/main/ofl/tinos
+   - Dosyalar: `public/fonts/Tinos-{Regular,Bold,Italic,BoldItalic}.ttf`
+   - Lisans: Apache License 2.0 (Times New Roman metrik uyumlu, Türkçe karakter destekli)
