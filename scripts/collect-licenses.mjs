@@ -20,7 +20,12 @@ export function copyReleaseLicenses(rootDir, distDir) {
     const names = fs.readdirSync(installed, { withFileTypes: true })
       .filter((file) => file.isFile() && /^(licen[cs]e|copying|notice|copyright)/i.test(file.name))
       .map((file) => file.name);
-    if (!names.length) {
+    if (!names.length && meta.name === 'isarray' && meta.version === '1.0.0') {
+      // Exact version notice copied from the upstream README.
+      const name = 'isarray-1.0.0-MIT.txt';
+      fs.copyFileSync(path.join(rootDir, 'licenses', name), path.join(dir, name));
+      inventory.push(`${meta.name}@${meta.version}: MIT — ${name} (upstream v1.0.0 README)`);
+    } else if (!names.length) {
       // Flag missing notices for review; do not publish a release until resolved.
       inventory.push(`${meta.name}@${meta.version}: ${entry.license || 'UNKNOWN'} [LICENSE TEXT MISSING]`);
     } else {
