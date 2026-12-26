@@ -16,6 +16,23 @@ An independent Chrome/Chromium Manifest V3 extension that helps authorized users
 - Use conservative request pacing and session-expiry handling.
 - Optional privacy-limited diagnostic metadata for developers.
 
+## Screenshots
+
+These screenshots show the actual v0.1.0 interface. Confidential court, case, document and activity details have been permanently masked. The discovery panel shows the interface before privacy hardening; the current implementation processes only limited metadata.
+
+<table>
+  <tr>
+    <td align="center"><a href="docs/screenshots/01-evraklar.png"><img src="docs/screenshots/01-evraklar.png" width="210" alt="Documents tab"></a><br>Documents</td>
+    <td align="center"><a href="docs/screenshots/02-evrak-agaci.png"><img src="docs/screenshots/02-evrak-agaci.png" width="210" alt="Redacted document tree"></a><br>Document tree</td>
+    <td align="center"><a href="docs/screenshots/03-indirme.png"><img src="docs/screenshots/03-indirme.png" width="210" alt="Redacted download progress"></a><br>Download progress</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/screenshots/04-ayarlar.png"><img src="docs/screenshots/04-ayarlar.png" width="210" alt="Settings"></a><br>Conversion settings</td>
+    <td align="center"><a href="docs/screenshots/05-kesif.png"><img src="docs/screenshots/05-kesif.png" width="210" alt="Discovery panel"></a><br>Discovery / Debug</td>
+  </tr>
+</table>
+
+
 ## Real-world validation
 
 On December 26, 2026, the maintainer reported successfully downloading an archive containing 191 court documents, running the PDF conversion workflow and producing a ZIP archive. This is a single real-world experience, not a measured compatibility benchmark or a guarantee. No case identifiers, court documents, account information or personal records are published in this repository.

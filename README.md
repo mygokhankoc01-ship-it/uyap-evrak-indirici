@@ -31,6 +31,23 @@ UYAP Vatandaş Portal'da oturum açmış kullanıcının erişim yetkisi bulunan
 - **Çıktı Seçenekleri:** Tek düzenli `.zip` arşivi veya opsiyonel **File System Access API** ile doğrudan seçilen yerel klasöre yazma.
 - **Keşif / Debug Modu:** Geliştiriciler için isteğe bağlı, yalnızca sınırlandırılmış istek meta bilgilerini gösteren pasif ağ gözlemcisi; ham istek veya yanıt içeriğini kaydetmez.
 
+## Ekran görüntüleri
+
+Gerçek v0.1.0 arayüzünden alınan ekran görüntülerindeki mahkeme, dava, evrak ve işlem kayıtlarına ait özel bilgiler geri döndürülemez biçimde maskelenmiştir. Keşif ekranı, gizlilik iyileştirmelerinden önceki arayüzü gösterir; güncel sürüm yalnızca sınırlandırılmış meta bilgilerini işler.
+
+<table>
+  <tr>
+    <td align="center"><a href="docs/screenshots/01-evraklar.png"><img src="docs/screenshots/01-evraklar.png" width="210" alt="Evraklar sekmesi"></a><br>Evraklar</td>
+    <td align="center"><a href="docs/screenshots/02-evrak-agaci.png"><img src="docs/screenshots/02-evrak-agaci.png" width="210" alt="Maskelenmiş evrak ağacı"></a><br>Evrak ağacı</td>
+    <td align="center"><a href="docs/screenshots/03-indirme.png"><img src="docs/screenshots/03-indirme.png" width="210" alt="Maskelenmiş indirme ilerlemesi"></a><br>İndirme durumu</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/screenshots/04-ayarlar.png"><img src="docs/screenshots/04-ayarlar.png" width="210" alt="Ayarlar"></a><br>Dönüştürme ayarları</td>
+    <td align="center"><a href="docs/screenshots/05-kesif.png"><img src="docs/screenshots/05-kesif.png" width="210" alt="Keşif ekranı"></a><br>Keşif / Debug</td>
+  </tr>
+</table>
+
+
 ## Gerçek kullanım doğrulaması
 
 26 Aralık 2026 tarihinde proje geliştiricisi tarafından bildirilen gerçek kullanım testi: 191 evrak içeren bir dava arşivinin toplu indirme, PDF dönüştürme ve ZIP paketleme akışı sorunsuz tamamlandı. Bu tek bir kullanım deneyimidir; tüm dosyaların veya portal sürümlerinin desteklendiği garantisi değildir. Gerçek dava evrakları, kimlik bilgileri ve dosya numaraları depoya eklenmez.
