@@ -8,7 +8,7 @@ const OFFSCREEN_PATH = 'offscreen/index.html';
 const discoveryStore = new DiscoveryStore();
 
 function isUyapUrl(url?: string): boolean {
-  return Boolean(url && url.startsWith(UYAP_ORIGIN));
+  try { return Boolean(url && new URL(url).origin === UYAP_ORIGIN); } catch { return false; }
 }
 
 async function syncSidePanelForTab(tabId: number, url?: string): Promise<void> {
@@ -43,6 +43,7 @@ export async function ensureOffscreenDocument(): Promise<void> {
 
 chrome.runtime.onInstalled.addListener(() => {
   void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
+  void discoveryStore.hydrate().catch(() => { /* retry when diagnostics are opened */ });
 });
 
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
@@ -95,6 +96,7 @@ chrome.runtime.onMessage.addListener(
     }
 
     if (message.type === 'DISCOVERY_EVENT') {
+      if (!isUyapUrl(sender.tab?.url)) { sendResponse({ ok: false }); return false; }
       discoveryStore
         .record(message.payload)
         .then(() => sendResponse({ ok: true }))

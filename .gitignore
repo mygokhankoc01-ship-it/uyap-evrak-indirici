@@ -4,3 +4,23 @@ release/
 .DS_Store
 *.log
 coverage/
+
+# Local court documents and archives (never commit)
+*.pdf
+*.udf
+*.tif
+*.tiff
+*.zip
+*.sgn
+*.p7s
+*.p12
+*.pfx
+*.pem
+*.key
+*.env
+.env.*
+*.har
+*.sqlite*
+*.db
+local-data/
+private-data/

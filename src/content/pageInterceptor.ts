@@ -1,4 +1,5 @@
 import type { ObservedNetworkRequest } from '../types/uyap';
+import { sanitizeDiscoveryRequest, sanitizeDiscoveryUrl } from '../utils/discoveryPrivacy';
 
 interface UyapDosyaBilgileri {
   dosyaId?: string | number;
@@ -17,32 +18,15 @@ declare global {
 
 const SOURCE_TO_PAGE = 'uyap-ext:to-page';
 const SOURCE_FROM_PAGE = 'uyap-ext:from-page';
-const PREVIEW_LIMIT = 800;
-
-function truncate(text: string | undefined, limit = PREVIEW_LIMIT): string | undefined {
-  if (!text) return undefined;
-  return text.length > limit ? `${text.slice(0, limit)}…` : text;
-}
-
-function serializeBody(body: BodyInit | Document | null | undefined): string | undefined {
-  if (!body) return undefined;
-  if (typeof body === 'string') return truncate(body);
-  if (body instanceof URLSearchParams) return truncate(body.toString());
-  if (body instanceof FormData) {
-    const keys: string[] = [];
-    body.forEach((_val, key) => keys.push(key));
-    return truncate(`[FormData: ${keys.join(', ')}]`);
-  }
-  return '[Binary/Stream Body]';
-}
-
 function emitObserved(entry: ObservedNetworkRequest): void {
   if (!window.__UYAP_DISCOVERY_ENABLED__) return;
+  const safe = sanitizeDiscoveryRequest(entry, window.location.href);
+  if (!safe) return;
   window.postMessage(
     {
       source: SOURCE_FROM_PAGE,
       type: 'DISCOVERY_EVENT',
-      payload: entry,
+      payload: safe,
     },
     window.location.origin
   );
@@ -112,10 +96,6 @@ function installInterceptor(): void {
               : input.url;
         const method = (init?.method ?? (input instanceof Request ? input.method : 'GET')).toUpperCase();
         const contentType = response.headers.get('content-type') ?? undefined;
-        let responsePreview: string | undefined;
-        if (contentType && (contentType.includes('json') || contentType.includes('text'))) {
-          responsePreview = truncate(await response.clone().text());
-        }
         emitObserved({
           id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
           timestamp: new Date().toISOString(),
@@ -123,9 +103,7 @@ function installInterceptor(): void {
           method,
           url,
           status: response.status,
-          requestBodyPreview: serializeBody(init?.body),
           responseContentType: contentType,
-          responsePreview,
         });
       } catch {
         // Gözlem hatası portalın kendi isteğini etkilememelidir
@@ -139,7 +117,7 @@ function installInterceptor(): void {
   const originalSend = XMLHttpRequest.prototype.send;
 
   interface TrackedXhr extends XMLHttpRequest {
-    __uyapMeta?: { method: string; url: string; bodyPreview?: string };
+    __uyapMeta?: { method: string; url: string };
   }
 
   XMLHttpRequest.prototype.open = function (
@@ -150,10 +128,8 @@ function installInterceptor(): void {
     username?: string | null,
     password?: string | null
   ) {
-    this.__uyapMeta = {
-      method: method.toUpperCase(),
-      url: typeof url === 'string' ? url : url.href,
-    };
+    const safeUrl = sanitizeDiscoveryUrl(typeof url === 'string' ? url : url.href, window.location.href);
+    this.__uyapMeta = safeUrl ? { method: method.toUpperCase(), url: safeUrl } : undefined;
     return originalOpen.call(
       this,
       method,
@@ -169,20 +145,11 @@ function installInterceptor(): void {
     body?: Document | XMLHttpRequestBodyInit | null
   ) {
     if (this.__uyapMeta && window.__UYAP_DISCOVERY_ENABLED__) {
-      this.__uyapMeta.bodyPreview = serializeBody(body);
       this.addEventListener(
         'loadend',
         () => {
           try {
             const contentType = this.getResponseHeader('content-type') ?? undefined;
-            let responsePreview: string | undefined;
-            if (
-              (!this.responseType || this.responseType === 'text') &&
-              contentType &&
-              (contentType.includes('json') || contentType.includes('text'))
-            ) {
-              responsePreview = truncate(this.responseText);
-            }
             emitObserved({
               id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
               timestamp: new Date().toISOString(),
@@ -190,9 +157,7 @@ function installInterceptor(): void {
               method: this.__uyapMeta?.method ?? 'GET',
               url: this.__uyapMeta?.url ?? '',
               status: this.status,
-              requestBodyPreview: this.__uyapMeta?.bodyPreview,
               responseContentType: contentType,
-              responsePreview,
             });
           } catch {
             // Gözlem hatası portalın kendi isteğini etkilememelidir

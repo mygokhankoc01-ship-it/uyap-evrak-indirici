@@ -9,5 +9,5 @@ Bu klasör, %100 çevrimdışı PDF üretiminde (`pdf-lib` + `@pdf-lib/fontkit`)
 
 ## Lisans ve Kaynak
 
-- Kaynak: Google Fonts (`ofl/tinos`) — Apache License 2.0 / SIL OFL uyumlu dağıtım.
+- Kaynak: Google Fonts (`ofl/tinos`) — SIL Open Font License 1.1. Dört dosya, Google Fonts deposundaki ofl/tinos fontlarıyla Git blob SHA'ları üzerinden eşleşir. Lisans metni: [OFL.txt](OFL.txt).
 - Güvenlik ve Çevrimdışı Çalışma: Manifest V3 sıkı CSP politikası gereği dışarıdan (CDN) hiçbir font yüklenmez. Tüm `.ttf` dosyaları eklenti paketine dahil edilir ve `chrome.runtime.getURL('fonts/...')` üzerinden okunur.

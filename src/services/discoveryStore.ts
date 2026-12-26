@@ -3,6 +3,7 @@ import type {
   EndpointTemplate,
   ObservedNetworkRequest,
 } from '../types/uyap';
+import { sanitizeDiscoveryRequest, sanitizeDiscoveryUrl } from '../utils/discoveryPrivacy';
 
 const STORAGE_EVENTS_KEY = 'uyap_discovery_events_v1';
 const STORAGE_TEMPLATES_KEY = 'uyap_endpoint_templates_v1';
@@ -42,7 +43,6 @@ function buildTemplateFromRequest(req: ObservedNetworkRequest): EndpointTemplate
     method: req.method,
     urlPattern,
     queryKeys,
-    bodyTemplate: req.requestBodyPreview,
     contentType: req.responseContentType,
     capturedAt: req.timestamp,
   };
@@ -64,29 +64,33 @@ export class DiscoveryStore {
       STORAGE_TEMPLATES_KEY,
     ]);
 
+    // Sanitize legacy records and rebuild templates without retaining raw bodies.
     if (Array.isArray(stored[STORAGE_EVENTS_KEY])) {
-      this.requests = stored[STORAGE_EVENTS_KEY].slice(-MAX_EVENTS);
+      this.requests = (stored[STORAGE_EVENTS_KEY] as ObservedNetworkRequest[])
+        .map((entry) => sanitizeDiscoveryRequest(entry))
+        .filter((entry): entry is ObservedNetworkRequest => entry !== null)
+        .slice(-MAX_EVENTS);
     }
-
-    if (Array.isArray(stored[STORAGE_TEMPLATES_KEY])) {
-      for (const tpl of stored[STORAGE_TEMPLATES_KEY] as EndpointTemplate[]) {
-        if (tpl?.kind) {
-          this.templates.set(tpl.kind, tpl);
-        }
-      }
+    this.templates.clear();
+    for (const event of this.requests) {
+      const template = buildTemplateFromRequest(event);
+      if (template) this.templates.set(template.kind, template);
     }
+    await this.persist();
 
     this.hydrated = true;
   }
 
   async record(request: ObservedNetworkRequest): Promise<void> {
     await this.hydrate();
-    this.requests.push(request);
+    const safe = sanitizeDiscoveryRequest(request);
+    if (!safe) return;
+    this.requests.push(safe);
     if (this.requests.length > MAX_EVENTS) {
       this.requests = this.requests.slice(-MAX_EVENTS);
     }
 
-    const extracted = buildTemplateFromRequest(request);
+    const extracted = buildTemplateFromRequest(safe);
     if (extracted) {
       this.templates.set(extracted.kind, extracted);
     }
@@ -106,7 +110,14 @@ export class DiscoveryStore {
 
   async saveTemplate(template: EndpointTemplate): Promise<void> {
     await this.hydrate();
-    this.templates.set(template.kind, template);
+    const safeUrl = sanitizeDiscoveryUrl(template.urlPattern);
+    if (!safeUrl) return;
+    const safe = buildTemplateFromRequest({
+      id: '', timestamp: new Date().toISOString(), transport: 'fetch',
+      method: template.method, url: safeUrl, status: 0,
+    });
+    if (!safe) return;
+    this.templates.set(safe.kind, safe);
     await this.persist();
   }
 

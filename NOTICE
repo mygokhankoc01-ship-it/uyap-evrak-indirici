@@ -1,3 +1,7 @@
+UYAP Vatandaş Toplu Evrak İndirici
+Copyright 2026 UYAP Evrak İndirici contributors
+Original project source: Apache License 2.0; third-party components retain their own licenses.
+
 UYAP Vatandaş Toplu Evrak İndirici — Açık Kaynak Atıfları (NOTICE)
 =================================================================
 
@@ -29,4 +33,29 @@ TypeScript ile yeniden uygulanmıştır:
 3. Tinos Font Family (Yerel PDF Dönüştürme Fontları)
    - Kaynak: https://github.com/google/fonts/tree/main/ofl/tinos
    - Dosyalar: `public/fonts/Tinos-{Regular,Bold,Italic,BoldItalic}.ttf`
-   - Lisans: Apache License 2.0 (Times New Roman metrik uyumlu, Türkçe karakter destekli)
+   - Lisans: SIL Open Font License 1.1 (public/fonts/OFL.txt)
+   - Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)
+   - Dört font dosyası Google Fonts ofl/tinos kaynak dosyalarıyla Git blob SHA'ları üzerinden doğrulanmıştır.
+
+
+Upstream notice (lastref/mssoft-uyap-evrak-indirici):
+MSSoft UYAP Evrak İndirici
+Copyright 2026 MSSoft
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Bu proje T.C. Adalet Bakanlığı veya UYAP ile ilişkili değildir.
+This project is not affiliated with the Republic of Türkiye Ministry of Justice or UYAP.
+
+Upstream MIT license: licenses/uyap-dava-indirme-MIT.txt.
+Third-party npm notices: generated into dist/licenses/npm/ during build.

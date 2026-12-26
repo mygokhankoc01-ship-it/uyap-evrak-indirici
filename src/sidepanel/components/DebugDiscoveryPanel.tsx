@@ -75,7 +75,7 @@ export function DebugDiscoveryPanel() {
               Pasif Ağ Gözlemcisi (Keşif Modu)
             </h2>
             <p className="mt-0.5 text-[11px] text-slate-500">
-              UYAP ileride endpoint değiştirirse yeni istekleri yakalamak içindir.
+              Yalnızca sınırlı istek meta bilgileri. Ham istek, yanıt ve sorgu değerleri kaydedilmez.
             </p>
           </div>
           <label className="relative inline-flex cursor-pointer items-center">

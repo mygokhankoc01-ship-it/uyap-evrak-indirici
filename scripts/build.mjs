@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
+import { copyReleaseLicenses } from './collect-licenses.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -84,8 +85,14 @@ async function buildExtension() {
     },
   });
 
+  copyReleaseLicenses(rootDir, distDir);
+
   const requiredFiles = [
     'manifest.json',
+    'LICENSE',
+    'NOTICE',
+    'fonts/OFL.txt',
+    'licenses/npm/inventory.txt',
     'background.js',
     'content.js',
     'pageInterceptor.js',
