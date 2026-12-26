@@ -28,13 +28,22 @@ jobs:
       - run: npm run test:convert
       - run: npm run pack
       - name: Check bundled license notices
+        id: licenses
         shell: bash
         run: |
-          if grep -F '[LICENSE TEXT MISSING]' dist/licenses/npm/inventory.txt; then
-            echo 'Missing dependency license texts; review before distribution.'
+          missing="$(grep -F '[LICENSE TEXT MISSING]' dist/licenses/npm/inventory.txt || true)"
+          if [ -z "$missing" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [ "$missing" = '@pdf-lib/fontkit@1.1.1: MIT [LICENSE TEXT MISSING]' ]; then
+            echo "::warning::Fontkit's upstream copyright notice is missing; verify before distributing binary archives."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$missing"
+            echo 'Unexpected missing dependency license texts.'
             exit 1
           fi
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - if: steps.licenses.outputs.ready == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: uyap-evrak-indirici
           path: release/*.zip

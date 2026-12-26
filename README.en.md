@@ -46,6 +46,8 @@ npm run pack
 
 On Windows PowerShell, use npm.cmd instead of npm if execution policy blocks the command. The pack script creates an extension ZIP in release/. Unzip the package before loading it as an unpacked extension.
 
+**Distribution note:** This is a source release. The prebuilt extension archive is held pending clarification of an upstream Fontkit copyright notice; local builds remain possible. See [notice](licenses/fontkit-1.1.1-NOTICE.md).
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). The project benefits from contributions that improve document format compatibility, reliability, accessibility and privacy. Please share only synthetic or fully de-identified test cases.

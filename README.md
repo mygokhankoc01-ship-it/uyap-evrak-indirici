@@ -57,6 +57,8 @@ npm.cmd run test:convert -- "C:\yol\ornek.udf"
 npm.cmd run test:convert -- "C:\yol\evraklar_klasoru"
 ```
 
+**Yayımlama notu:** Kaynak kodu yayımlanır. Fontkit bağımlılığının upstream telif bildirimi eksik olduğu için hazır ZIP dağıtımı şu an bekletilmektedir; kendi cihazınızda yukarıdaki adımlarla derleyebilirsiniz. [Açıklama](licenses/fontkit-1.1.1-NOTICE.md).
+
 ## Chrome'a Kurulum (Paketlenmemiş Öğe Yükle)
 
 1. `npm.cmd run build` komutunu çalıştırın; proje kökündeki `dist/` klasörü oluşturulacaktır.

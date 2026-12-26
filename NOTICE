@@ -59,3 +59,5 @@ This project is not affiliated with the Republic of Türkiye Ministry of Justice
 
 Upstream MIT license: licenses/uyap-dava-indirme-MIT.txt.
 Third-party npm notices: generated into dist/licenses/npm/ during build.
+
+Dependency notice clarification: licenses/isarray-1.0.0-MIT.txt contains the exact upstream README license; licenses/fontkit-1.1.1-NOTICE.md documents an unresolved upstream copyright-notice gap. The project is released as source; prebuilt archive distribution is held until that notice is verified.
